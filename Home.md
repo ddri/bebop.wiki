@@ -58,6 +58,81 @@ import { DevToPublisher } from '@/components/DevToPublisher';
 - Maintains dark/light mode support
 - Modal overlay with proper z-indexing
 
+
+***
+
+### HashnodePublisher
+
+The HashnodePublisher component enables collections to be published directly to Hashnode from within Bebop.
+
+#### Usage
+```tsx
+import { HashnodePublisher } from '@/components/HashnodePublisher';
+
+<HashnodePublisher
+  collection={collectionData}
+  content={markdownContent}
+  onSuccess={(url) => {
+    // Handle successful publish
+  }}
+  onClose={() => {
+    // Handle modal close
+  }}
+/>
+```
+
+#### Features
+- Personal Access Token management
+- Publication ID targeting
+- GraphQL mutation handling
+- Error handling and loading states
+- Success feedback
+- Modal-based interface
+
+#### Implementation Details
+- Uses Hashnode GraphQL API
+- Stores credentials in localStorage
+- Updates collection with Hashnode URL on success
+- Maintains consistent styling with shadcn/ui components
+- Supports direct publication targeting
+- Automatic tag assignment
+
+#### Configuration Required
+- Hashnode Personal Access Token
+- Valid Publication ID from Hashnode
+- Collection model with hashnodeUrl field
+
+#### GraphQL Integration
+```graphql
+mutation PublishPost(
+  $title: String!
+  $contentMarkdown: String!
+  $publicationId: ObjectId!
+  $tags: [PublishPostTagInput!]!
+) {
+  publishPost(
+    input: {
+      title: $title
+      contentMarkdown: $contentMarkdown
+      publicationId: $publicationId
+      tags: $tags
+    }
+  ) {
+    post {
+      id
+      url
+    }
+  }
+}
+```
+
+#### Styling
+- Consistent with Bebop's design system
+- Uses shadcn/ui Card components
+- Maintains dark/light mode support
+- Modal overlay with proper z-indexing
+
+
 ***
 
 
