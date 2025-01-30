@@ -114,6 +114,78 @@ Features:
 - Hashnode API key (optional)
 
 
+### Layout Component
+
+The Layout component provides the main application structure and navigation.
+
+#### Usage
+```tsx
+import Layout from '@/components/Layout';
+
+export default function YourPage() {
+  return (
+    <Layout pathname="/your-route">
+      <YourContent />
+    </Layout>
+  );
+}
+```
+
+#### Features
+
+1. Navigation
+   - Consistent top navigation bar
+   - Active route highlighting
+   - Hover effects
+   - Brand link to home
+   - Main routes:
+     - Collections
+     - Topics
+     - Media
+     - Settings
+
+2. Structure
+   - Full-height minimum layout
+   - Centered content container
+   - Maximum width constraints
+   - Responsive padding
+   - Dark mode support
+
+3. Special Cases
+   - Navigation hidden on landing page
+   - Yellow highlighting for active routes
+   - Hover effects for interactive elements
+
+#### Styling
+
+1. Container
+   ```css
+   .container {
+     max-width: 7xl
+     margin: auto
+     padding: 2rem
+   }
+   ```
+
+2. Navigation
+   - Dark slate background
+   - Yellow highlights for active/hover states
+   - Consistent spacing
+   - Flexible layout support
+
+3. Themes
+   - Light theme: slate-50 background
+   - Dark theme: slate-900 background
+   - Proper contrast ratios maintained
+
+#### Implementation Notes
+
+- Uses Next.js Link component for client-side routing
+- Pathname prop determines active route highlighting
+- Maintains consistent spacing with container classes
+- Implements responsive design patterns
+- Supports dark mode via Tailwind classes
+
 
 
 ## Publishing Components
