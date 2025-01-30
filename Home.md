@@ -1,6 +1,64 @@
 Welcome to the bebop wiki!
 
+This is a work in progress of mixed documentation as I work through the beta development of the project. This will act as a dumping ground of mixed documentation as I go, and I'll peel off individual pages once the main wiki page becomes too much to handle.
 
+***
+
+# Components
+
+***
+
+## Publishing Components
+
+### DevToPublisher
+
+The DevToPublisher component enables collections to be published directly to Dev.to from within Bebop.
+
+#### Usage
+```tsx
+import { DevToPublisher } from '@/components/DevToPublisher';
+
+<DevToPublisher
+  collection={collectionData}
+  content={htmlContent}
+  onSuccess={(url) => {
+    // Handle successful publish
+  }}
+  onClose={() => {
+    // Handle modal close
+  }}
+/>
+```
+
+#### Features
+- API key management and persistence
+- Draft/publish toggle
+- Tag management
+- Series support ("Bebop CMS")
+- Error handling and loading states
+- Success feedback
+- Modal-based interface
+
+#### Implementation Details
+- Uses Dev.to REST API
+- Stores credentials in localStorage
+- Updates collection with Dev.to URL on success
+- Maintains consistent styling with shadcn/ui components
+- Handles both draft and published states
+- Supports comma-separated tag input
+
+#### Configuration Required
+- Dev.to API key from user settings
+- API endpoint configuration in your environment
+- Collection model with devToUrl field
+
+#### Styling
+- Consistent with Bebop's design system
+- Uses shadcn/ui Card components
+- Maintains dark/light mode support
+- Modal overlay with proper z-indexing
+
+***
 
 
 ## Media Management
