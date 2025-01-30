@@ -374,7 +374,7 @@ export default function YourPage() {
 
 ## Publishing Components
 
-### DevToPublisher
+## DevToPublisher
 
 The DevToPublisher component enables collections to be published directly to Dev.to from within Bebop.
 
