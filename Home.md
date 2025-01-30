@@ -315,6 +315,96 @@ mutation PublishPost(
 
 ***
 
+### Media Component
+
+The Media component provides a complete media library interface for managing images.
+
+#### Usage
+```tsx
+import Media from '@/components/Media';
+
+export default function MediaPage() {
+  return <Media pathname="/media" />;
+}
+```
+
+#### Features
+
+1. Media Management
+   - Image upload with validation
+   - Grid-based gallery view
+   - File information display
+   - URL copying
+   - Image deletion
+   - S3 integration
+
+2. Upload Dialog
+   - File selection
+   - Size validation (5MB limit)
+   - Type validation (images only)
+   - Progress indication
+   - Error handling
+
+3. Gallery Display
+   - Responsive grid layout
+   - Image thumbnails
+   - File metadata
+   - Action menus
+   - Empty state handling
+
+#### Implementation Details
+
+1. File Handling
+```typescript
+// Size formatting
+const size = formatFileSize(fileInBytes);
+
+// Upload handling
+const formData = new FormData();
+formData.append('file', selectedFile);
+```
+
+2. API Integration
+```typescript
+// Upload
+POST /api/media
+
+// Delete
+DELETE /api/media/[id]
+
+// Refresh
+await refreshMedia();
+```
+
+3. Components Used
+- Dialog for upload modal
+- Card for media items
+- DropdownMenu for actions
+- Alert for errors
+- Button for actions
+
+#### Styling Notes
+
+1. Gallery Grid
+```css
+.grid {
+  grid-cols-1 md:grid-cols-3 lg:grid-cols-4
+  gap-6
+}
+```
+
+2. Media Cards
+- Hover shadow effects
+- Aspect ratio maintenance
+- Thumbnail fitting
+- Dark mode support
+
+#### Configuration Required
+- S3 bucket setup
+- API routes for media handling
+- MongoDB for media tracking
+- Environment variables for S3
+
 
 ## Media Management
 
