@@ -113,20 +113,20 @@ Features:
 - Dev.to API key (optional)
 - Hashnode API key (optional)
 
-***
+***************************************************************************
 
-### MarkdownCMS Component
+## MarkdownCMS Component
 
 The MarkdownCMS component provides a complete content management system for creating and managing markdown-based topics.
 
-#### Usage
+### Usage
 ```tsx
 import { MarkdownCMS } from '@/components/MarkdownCMS';
 
 <MarkdownCMS pathname="/topics" />
 ```
 
-#### Core Components
+### Core Components
 
 1. EditorWithPreview
 ```tsx
@@ -144,7 +144,7 @@ import { MarkdownCMS } from '@/components/MarkdownCMS';
    - Sort and filter topics
    - Word count tracking
 
-#### Editor Features
+### Editor Features
 
 1. Toolbar Actions
    - Text Formatting
@@ -165,7 +165,7 @@ import { MarkdownCMS } from '@/components/MarkdownCMS';
    - Code block formatting
    - Dark/light theme support
 
-#### Implementation Details
+### Implementation Details
 
 1. Editor Integration
 ```typescript
@@ -198,7 +198,7 @@ await updateTopic(id, name, content, description);
 await deleteTopic(id);
 ```
 
-#### Styling Notes
+### Styling Notes
 
 1. Editor
    - Full-width layout
@@ -212,33 +212,33 @@ await deleteTopic(id);
    - Action buttons
    - Description preview
 
-#### Required Configuration
+### Required Configuration
 - CodeMirror setup
 - Theme provider
 - Topics API integration
 - Media storage for images
 
-#### Dependencies
+### Dependencies
 - @uiw/react-codemirror
 - @codemirror/lang-markdown
 - @codemirror/theme-one-dark
 - lucide-react for icons
 - shadcn/ui components
 
-***
+*************************************************************
 
-### Navigation Component
+## Navigation Component
 
 The Navigation component provides the main navigation bar for the application.
 
-#### Usage
+### Usage
 ```tsx
 import Navigation from '@/components/Navigation';
 
 <Navigation pathname={currentPathname} />
 ```
 
-#### Features
+### Features
 
 1. Route Management
    - Collections (`/collections`)
@@ -267,7 +267,7 @@ import Navigation from '@/components/Navigation';
 </nav>
 ```
 
-#### Styling Details
+### Styling Details
 
 1. Container
    - Max width container
@@ -286,7 +286,7 @@ import Navigation from '@/components/Navigation';
    - Bold weight
    - Left alignment
 
-#### Implementation Notes
+### Implementation Notes
 
 - Uses Next.js Link component
 - Pathname prop for active state
@@ -295,12 +295,13 @@ import Navigation from '@/components/Navigation';
 - Dark background for contrast
 
 
+************************************************************
 
-### Layout Component
+## Layout Component
 
 The Layout component provides the main application structure and navigation.
 
-#### Usage
+### Usage
 ```tsx
 import Layout from '@/components/Layout';
 
@@ -313,7 +314,7 @@ export default function YourPage() {
 }
 ```
 
-#### Features
+### Features
 
 1. Navigation
    - Consistent top navigation bar
@@ -338,7 +339,7 @@ export default function YourPage() {
    - Yellow highlighting for active routes
    - Hover effects for interactive elements
 
-#### Styling
+### Styling
 
 1. Container
    ```css
@@ -360,7 +361,7 @@ export default function YourPage() {
    - Dark theme: slate-900 background
    - Proper contrast ratios maintained
 
-#### Implementation Notes
+### Implementation Notes
 
 - Uses Next.js Link component for client-side routing
 - Pathname prop determines active route highlighting
@@ -369,6 +370,7 @@ export default function YourPage() {
 - Supports dark mode via Tailwind classes
 
 
+************************************************************
 
 ## Publishing Components
 
@@ -376,7 +378,7 @@ export default function YourPage() {
 
 The DevToPublisher component enables collections to be published directly to Dev.to from within Bebop.
 
-#### Usage
+### Usage
 ```tsx
 import { DevToPublisher } from '@/components/DevToPublisher';
 
@@ -392,7 +394,7 @@ import { DevToPublisher } from '@/components/DevToPublisher';
 />
 ```
 
-#### Features
+### Features
 - API key management and persistence
 - Draft/publish toggle
 - Tag management
@@ -401,7 +403,7 @@ import { DevToPublisher } from '@/components/DevToPublisher';
 - Success feedback
 - Modal-based interface
 
-#### Implementation Details
+### Implementation Details
 - Uses Dev.to REST API
 - Stores credentials in localStorage
 - Updates collection with Dev.to URL on success
@@ -409,25 +411,25 @@ import { DevToPublisher } from '@/components/DevToPublisher';
 - Handles both draft and published states
 - Supports comma-separated tag input
 
-#### Configuration Required
+### Configuration Required
 - Dev.to API key from user settings
 - API endpoint configuration in your environment
 - Collection model with devToUrl field
 
-#### Styling
+### Styling
 - Consistent with Bebop's design system
 - Uses shadcn/ui Card components
 - Maintains dark/light mode support
 - Modal overlay with proper z-indexing
 
 
-***
+***************************************************************
 
-### HashnodePublisher
+## HashnodePublisher
 
 The HashnodePublisher component enables collections to be published directly to Hashnode from within Bebop.
 
-#### Usage
+### Usage
 ```tsx
 import { HashnodePublisher } from '@/components/HashnodePublisher';
 
@@ -443,7 +445,7 @@ import { HashnodePublisher } from '@/components/HashnodePublisher';
 />
 ```
 
-#### Features
+### Features
 - Personal Access Token management
 - Publication ID targeting
 - GraphQL mutation handling
@@ -451,7 +453,7 @@ import { HashnodePublisher } from '@/components/HashnodePublisher';
 - Success feedback
 - Modal-based interface
 
-#### Implementation Details
+### Implementation Details
 - Uses Hashnode GraphQL API
 - Stores credentials in localStorage
 - Updates collection with Hashnode URL on success
@@ -459,12 +461,12 @@ import { HashnodePublisher } from '@/components/HashnodePublisher';
 - Supports direct publication targeting
 - Automatic tag assignment
 
-#### Configuration Required
+### Configuration Required
 - Hashnode Personal Access Token
 - Valid Publication ID from Hashnode
 - Collection model with hashnodeUrl field
 
-#### GraphQL Integration
+### GraphQL Integration
 ```graphql
 mutation PublishPost(
   $title: String!
@@ -488,20 +490,20 @@ mutation PublishPost(
 }
 ```
 
-#### Styling
+### Styling
 - Consistent with Bebop's design system
 - Uses shadcn/ui Card components
 - Maintains dark/light mode support
 - Modal overlay with proper z-indexing
 
 
-***
+************************************************************
 
-### Media Component
+## Media Component
 
 The Media component provides a complete media library interface for managing images.
 
-#### Usage
+### Usage
 ```tsx
 import Media from '@/components/Media';
 
@@ -510,7 +512,7 @@ export default function MediaPage() {
 }
 ```
 
-#### Features
+### Features
 
 1. Media Management
    - Image upload with validation
@@ -534,7 +536,7 @@ export default function MediaPage() {
    - Action menus
    - Empty state handling
 
-#### Implementation Details
+### Implementation Details
 
 1. File Handling
 ```typescript
@@ -565,7 +567,7 @@ await refreshMedia();
 - Alert for errors
 - Button for actions
 
-#### Styling Notes
+### Styling Notes
 
 1. Gallery Grid
 ```css
@@ -581,12 +583,13 @@ await refreshMedia();
 - Thumbnail fitting
 - Dark mode support
 
-#### Configuration Required
+### Configuration Required
 - S3 bucket setup
 - API routes for media handling
 - MongoDB for media tracking
 - Environment variables for S3
 
+************************************************************
 
 ## Media Management
 
@@ -594,26 +597,26 @@ await refreshMedia();
 
 Bebop includes comprehensive image support throughout the application:
 
-#### Upload and Storage
+### Upload and Storage
 - Direct image uploads from the markdown editor
 - AWS S3 storage backend
 - Automatic URL generation
 - File type and size validation
 
-#### Editor Integration
+### Editor Integration
 - Toolbar button for image uploads
 - Markdown syntax generation
 - Live preview with image rendering
 - Support for alt text
 
-#### Collection Publishing
+### Collection Publishing
 Images are fully supported in all publishing formats:
 - Web preview
 - Published pages
 - Platform exports (Hashnode, Dev.to)
 - Both light and dark mode support
 
-#### Configuration
+### Configuration
 
 1. Set up AWS S3:
 ```env
