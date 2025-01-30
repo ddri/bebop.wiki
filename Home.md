@@ -11,11 +11,11 @@ This is a work in progress of mixed documentation as I work through the beta dev
 
 
 
-### Collections Component
+## Collections Component
 
 The Collections component serves as the main interface for managing collections of topics with multi-platform publishing capabilities.
 
-#### Core Features
+### Core Features
 
 1. Collection Management
    - Create new collections
@@ -36,7 +36,7 @@ The Collections component serves as the main interface for managing collections 
    - Dark/light theme support
    - Code block formatting
 
-#### Subcomponents
+### Subcomponents
 
 1. SortableTopicItem
    ```tsx
@@ -58,7 +58,7 @@ The Collections component serves as the main interface for managing collections 
    />
    ```
 
-#### Implementation Notes
+### Implementation Notes
 
 1. State Management
    - Uses local state for form handling
@@ -75,7 +75,7 @@ The Collections component serves as the main interface for managing collections 
    - Responsive grid layout
    - Consistent dark/light theme support
 
-#### HTML Generation
+### HTML Generation
 
 The component includes utilities for generating HTML content:
 
@@ -91,7 +91,7 @@ Features:
 - Code block formatting
 - Theme-aware styling
 
-#### Publishing Integration
+### Publishing Integration
 
 1. Web Publishing
    ```typescript
@@ -107,13 +107,125 @@ Features:
    handleHashnodePublish(collection);
    ```
 
-#### Required Configuration
+### Required Configuration
 - MongoDB for collection storage
 - AWS S3 for media storage
 - Dev.to API key (optional)
 - Hashnode API key (optional)
 
+***
 
+### MarkdownCMS Component
+
+The MarkdownCMS component provides a complete content management system for creating and managing markdown-based topics.
+
+#### Usage
+```tsx
+import { MarkdownCMS } from '@/components/MarkdownCMS';
+
+<MarkdownCMS pathname="/topics" />
+```
+
+#### Core Components
+
+1. EditorWithPreview
+```tsx
+<EditorWithPreview
+  content={markdownContent}
+  onChange={handleContentChange}
+  theme={currentTheme}
+/>
+```
+
+2. Topic Management
+   - Create new topics
+   - Edit existing topics
+   - Delete topics
+   - Sort and filter topics
+   - Word count tracking
+
+#### Editor Features
+
+1. Toolbar Actions
+   - Text Formatting
+     - Bold
+     - Italic
+   - Structure
+     - H1, H2, H3 headings
+     - Bullet lists
+     - Numbered lists
+   - Content
+     - Links
+     - Code blocks
+     - Image upload
+
+2. Preview Functionality
+   - Live HTML preview
+   - Responsive image handling
+   - Code block formatting
+   - Dark/light theme support
+
+#### Implementation Details
+
+1. Editor Integration
+```typescript
+// CodeMirror setup
+<CodeMirror
+  value={content}
+  extensions={[
+    markdown(),
+    EditorView.lineWrapping
+  ]}
+  theme={theme === 'dark' ? oneDark : undefined}
+/>
+```
+
+2. Markdown Processing
+```typescript
+// Convert markdown to HTML
+const html = previewMarkdownToHtml(markdown);
+```
+
+3. Topic Management
+```typescript
+// Create topic
+await createTopic(name, content, description);
+
+// Update topic
+await updateTopic(id, name, content, description);
+
+// Delete topic
+await deleteTopic(id);
+```
+
+#### Styling Notes
+
+1. Editor
+   - Full-width layout
+   - Responsive grid
+   - Custom toolbar design
+   - Theme-aware styling
+
+2. Topic Cards
+   - Hover effects
+   - Metadata display
+   - Action buttons
+   - Description preview
+
+#### Required Configuration
+- CodeMirror setup
+- Theme provider
+- Topics API integration
+- Media storage for images
+
+#### Dependencies
+- @uiw/react-codemirror
+- @codemirror/lang-markdown
+- @codemirror/theme-one-dark
+- lucide-react for icons
+- shadcn/ui components
+
+***
 
 ### Navigation Component
 
