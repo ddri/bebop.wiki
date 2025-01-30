@@ -114,6 +114,76 @@ Features:
 - Hashnode API key (optional)
 
 
+
+### Navigation Component
+
+The Navigation component provides the main navigation bar for the application.
+
+#### Usage
+```tsx
+import Navigation from '@/components/Navigation';
+
+<Navigation pathname={currentPathname} />
+```
+
+#### Features
+
+1. Route Management
+   - Collections (`/collections`)
+   - Topics (`/`)
+   - Media (`/media`)
+   - Settings (`/settings`)
+
+2. Visual Feedback
+   - Active route highlighting (yellow)
+   - Hover state effects
+   - Consistent spacing
+   - Brand display
+
+3. Layout Structure
+```html
+<nav className="bg-slate-800 text-white p-4">
+  <div className="container mx-auto">
+    <!-- Brand -->
+    <span className="text-xl font-bold">Bebop</span>
+    
+    <!-- Navigation Links -->
+    <div className="flex space-x-6">
+      <Link /> // Navigation items
+    </div>
+  </div>
+</nav>
+```
+
+#### Styling Details
+
+1. Container
+   - Max width container
+   - Auto margins
+   - Flex layout
+   - Space between items
+
+2. Navigation Items
+   - Consistent spacing (`space-x-6`)
+   - Hover effects
+   - Active state
+   - White text with yellow highlights
+
+3. Brand
+   - Larger text size
+   - Bold weight
+   - Left alignment
+
+#### Implementation Notes
+
+- Uses Next.js Link component
+- Pathname prop for active state
+- Consistent yellow theme
+- Mobile-ready spacing
+- Dark background for contrast
+
+
+
 ### Layout Component
 
 The Layout component provides the main application structure and navigation.
