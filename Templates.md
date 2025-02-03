@@ -2,6 +2,16 @@
 
 Placeholder and WIP docs for new template idea.
 
+
+The placeholder docs are default topics and collections that are able to be imported from the Settings page. 
+
+```
+src/lib/templates/official-docs.ts
+```
+
+
+Incorporating this content can serve as in-built onboarding guides.
+
 ```
 // The different kinds of templates we'll support
 export type TemplateType = 'official-docs' | 'starter-template' | 'community-template' | 'custom';
